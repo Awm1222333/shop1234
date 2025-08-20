@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smartphone Reparatie Leusden</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Vazirmatn", "Noto Naskh Arabic", system-ui, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f9fafb, #e5e7eb);
+      color: #1f2937;
+      font-size: 1.25rem;
+    }
+    .container {
+      padding: 2rem;
+    }
+    h1, h2, h3 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    button, input, select, textarea {
+      font-size: 1.25rem;
+      padding: 0.75rem;
+      border-radius: 12px;
+    }
+    table th, table td {
+      padding: 1rem;
+      font-size: 1.25rem;
+    }
+    .autocomplete-items {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .autocomplete-items div {
+      padding: 1rem;
+      cursor: pointer;
+      color: #1f2937;
+    }
+    .autocomplete-items div:hover {
+      background: #e5e7eb;
+    }
+    dialog {
+      border: 0;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #1f2937;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 0;
+      max-width: 800px;
+      width: 95%;
+    }
+    dialog::backdrop {
+      background: rgba(0,0,0,0.5);
+    }
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.5rem;
+    }
+    .modal-body {
+      padding: 1.5rem;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+    }
+    /* Product Grid Item Styling */
+    #productGrid .bg-gray-100 {
+      max-width: 180px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.75rem;
+      font-size: 1rem;
+    }
+    #productGrid .h-32 {
+      height: 100px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 0.5rem;
+    }
+    #productGrid .font-bold {
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #productGrid .text-base {
+      font-size: 0.875rem;
+    }
+    @media print {
+      body { background: #fff; }
+      .sidebar, .toolbar, .content > :not(#receipt) { display: none !important; }
+      #receipt {
+        display: block !important;
+        border: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-8">
+    <!-- Sidebar -->
+    <aside class="bg-white rounded-2xl p-6 shadow-lg">
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-gray-100">
+        <div class="w-16 h-16 rounded-xl bg-cyan-600 flex items-center justify-center text-2xl font-bold">POS</div>
+        <h1 class="text-2xl font-bold">Smartphone Reparatie Leusden</h1>
+      </div>
+      <div class="mt-4 grid gap-3">
+        <button data-view="dashboard" class="nav-btn bg-gray-100 border border-gray-300 rounded-xl p-4 flex justify-between items-center hover:bg-gray-200 text-lg">ډشبورډ</button>
+        <button data-view="pos" class="nav-btn bg-gray-100 border border-gray-300 rounded-xl p-4 flex justify-between items-center hover:bg-gray-200 text-lg">POS پلور <span class="bg-gray-200 px-3 py-1 rounded-full text-sm">F10 تادیه</span></button>
+        <button data-view="products" class="nav-btn bg-gray-100 border border-gray-300 rounded-xl p-4 flex justify-between items-center hover:bg-gray-200 text-lg">محصولات</button>
+        <button data-view="customers" class="nav-btn bg-gray-100 border border-gray-300 rounded-xl p-4 flex justify-between items-center hover:bg-gray-200 text-lg">مشتریان</button>
+        <button data-view="suppliers" class="nav-btn bg-gray-100 border border-gray-300 rounded-xl p-4 flex justify-between items-center hover:bg-gray-200 text-lg">عرضه کوونکي</button>
+        <button data-view="reports" class="nav-btn bg-gray-100 border border-gray-300 rounded-xl p-4 flex justify-between items-center hover:bg-gray-200 text-lg">راپورونه</button>
+        <button data-view="settings" class="nav-btn bg-gray-100 border border-gray-300 rounded-xl p-4 flex justify-between items-center hover:bg-gray-200 text-lg">ترتیبات</button>
+      </div>
+      <div class="mt-auto flex justify-between items-center">
+        <span class="bg-gray-200 px-4 py-2 rounded-full text-sm">shop owner of the shop is Karwon Khan</span>
+        <select id="languageSelect" class="p-3 rounded bg-gray-200 text-gray-800">
+          <option value="ps">پښتو</option>
+          <option value="fa">دری</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="toolbar flex justify-between items-center p-6 bg-gray-100">
+        <div class="flex gap-4">
+          <div class="relative">
+            <input id="globalSearch" class="p-3 rounded bg-gray-200 text-gray-800 w-96" placeholder="لټون (F2) – نوم / SKU / بارکوډ"/>
+            <div id="globalSearchItems" class="autocomplete-items hidden"></div>
+          </div>
+          <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="importBtn">واردول (CSV/JSON)</button>
+          <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="exportBtn">صادرول (بیک‌اپ)</button>
+        </div>
+        <div class="flex gap-4 text-base text-gray-600">
+          <span>: مرکزي ګودام</span>
+          <span id="printerStatus">پرنټر: </span>
+          <span id="onlineStatus">آنلاین</span>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view p-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="bg-gray-100 p-6 rounded-xl"><h3 class="text-gray-600 text-lg">نن ورځ پلور</h3><div class="text-3xl font-bold" id="kpiSales">0</div></div>
+          <div class="bg-gray-100 p-6 rounded-xl"><h3 class="text-gray-600 text-lg">ناخالص ګټه</h3><div class="text-3xl font-bold" id="kpiProfit">0</div></div>
+          <div class="bg-gray-100 p-6 rounded-xl"><h3 class="text-gray-600 text-lg">ټاپ محصول</h3><div class="text-3xl font-bold" id="kpiTop">–</div></div>
+          <div class="bg-gray-100 p-6 rounded-xl"><h3 class="text-gray-600 text-lg">کم سټاک</h3><div class="text-3xl font-bold" id="kpiLow">0</div></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div class="bg-gray-100 p-6 rounded-xl overflow-auto">
+            <h3 class="text-gray-600 text-lg">وروستي پلور</h3>
+            <table class="w-full"><thead><tr><th>نیټه</th><th>بیل #</th><th>مشتری</th><th>ټول</th><th></th></tr></thead><tbody id="recentSales"></tbody></table>
+          </div>
+          <div class="bg-gray-100 p-6 rounded-xl overflow-auto">
+            <h3 class="text-gray-600 text-lg">کم سټاک توکي (&lt;= 5)</h3>
+            <table class="w-full"><thead><tr><th>محصول</th><th>SKU</th><th>موجودي</th></tr></thead><tbody id="lowStock"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- POS -->
+      <section id="view-pos" class="view p-8 hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6">
+          <div class="bg-gray-100 p-6 rounded-xl">
+            <div class="flex gap-4 mb-4">
+              <div class="relative flex-1">
+                <input id="posSearch" class="p-3 rounded bg-gray-200 text-gray-800 w-full" placeholder="د محصول لټون (F2)" disabled/>
+                <div id="posSearchItems" class="autocomplete-items hidden"></div>
+              </div>
+              <select id="categoryFilter" class="p-3 rounded bg-gray-200 text-gray-800" disabled><option value="">ټولې کټګورۍ</option></select>
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="newProductQuick">نوی محصول +</button>
+            </div>
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-4 overflow-auto" id="productGrid"></div>
+          </div>
+          <div class="bg-gray-100 p-6 rounded-xl flex flex-col gap-6">
+            <div class="flex gap-4">
+              <select id="customerSelect" class="p-3 rounded bg-gray-200 text-gray-800 flex-1" required></select>
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="newCustomer">نوی مشتری +</button>
+              <button class="btn bg-yellow-600 text-white rounded hover:bg-yellow-700" id="holdSale">بیل خوندي</button>
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="resumeSale">فعاله کول</button>
+            </div>
+            <div class="overflow-auto max-h-[60vh]" id="cartList"></div>
+            <div class="flex flex-col gap-3">
+              <div class="flex justify-between text-lg"><span>Total</span><span id="subTotal">0</span></div>
+              <div class="flex justify-between text-lg"><span>Discount</span><span id="discountTotal">0</span></div>
+              <div class="flex justify-between text-lg"><span>Tax</span><span id="taxTotal">0</span></div>
+              <div class="flex justify-between font-bold text-xl"><span>Total</span><span id="grandTotal">0</span></div>
+              <div class="flex gap-4">
+                <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="payBtn">تادیه (F10)</button>
+                <button class="btn bg-red-600 text-white rounded hover:bg-red-700" id="clearCart">پاکول</button>
+                <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="discountBtn">ډسکاونټ</button>
+              </div>
+            </div>
+            <div class="text-base text-gray-600">کیبورډ شارټ‌کټونه: F2 لټون، F4 ډسکاونټ، F10 تادیه</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customers (with Debt Management) -->
+      <section id="view-customers" class="view p-8 hidden">
+        <div class="bg-gray-100 p-6 rounded-xl mb-6">
+          <div class="flex flex-wrap gap-4">
+            <input id="custSearch" class="p-3 rounded bg-gray-200 text-gray-800 flex-1" placeholder="مشتری/شمېره"/>
+            <div class="relative">
+              <div id="custSearchItems" class="autocomplete-items hidden"></div>
+            </div>
+            <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="addCustomer">نوی مشتری</button>
+          </div>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl mb-6">
+          <h3 class="text-xl font-semibold">د قرض ثبت</h3>
+          <form id="debtForm" class="flex flex-wrap gap-4 mt-4">
+            <select id="debtCustomerSelect" class="p-3 rounded bg-gray-200 text-gray-800 flex-1" required></select>
+            <input type="datetime-local" id="debtDate" class="p-3 rounded bg-gray-200 text-gray-800" required>
+            <textarea id="debtDetails" class="p-3 rounded bg-gray-200 text-gray-800 flex-1" placeholder="د قرض تفصیل"></textarea>
+            <input type="number" id="debtAmount" class="p-3 rounded bg-gray-200 text-gray-800" placeholder="مقدار (افغاني)" required>
+            <button type="button" id="voiceInput" class="btn bg-blue-600 text-white rounded hover:bg-blue-700">🎙️</button>
+            <button type="submit" class="btn bg-teal-600 text-white rounded hover:bg-teal-700">قرض ثبت کړه</button>
+          </form>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl mb-6">
+          <h3 class="text-xl font-semibold">د قسط ثبت</h3>
+          <form id="paymentForm" class="flex flex-wrap gap-4 mt-4">
+            <select id="paymentCustomerSelect" class="p-3 rounded bg-gray-200 text-gray-800 flex-1" required></select>
+            <input type="datetime-local" id="paymentDate" class="p-3 rounded bg-gray-200 text-gray-800" required>
+            <input type="number" id="paymentAmount" class="p-3 rounded bg-gray-200 text-gray-800" placeholder="ورکړل شوی مقدار (افغاني)" required>
+            <button type="submit" class="btn bg-teal-600 text-white rounded hover:bg-teal-700">قسط ثبت کړه</button>
+          </form>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl mb-6">
+          <canvas id="debtChart" style="max-height: 400px;"></canvas>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl overflow-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="p-3">ID</th>
+                <th class="p-3">{{translations.customer}}</th>
+                <th class="p-3">{{translations.totalDebt}}</th>
+                <th class="p-3">{{translations.totalPaid}}</th>
+                <th class="p-3">{{translations.remaining}}</th>
+                <th class="p-3">{{translations.status}}</th>
+                <th class="p-3">{{translations.details}}</th>
+                <th class="p-3">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="customerTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section id="view-products" class="view p-8 hidden">
+        <div class="bg-gray-100 p-6 rounded-xl mb-6">
+          <div class="flex gap-4">
+            <div class="relative flex-1">
+              <input id="prodSearch" class="p-3 rounded bg-gray-200 text-gray-800 w-full" placeholder="محصول/بارکوډ/SKU"/>
+              <div id="prodSearchItems" class="autocomplete-items hidden"></div>
+            </div>
+            <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="addProduct">نوی محصول</button>
+          </div>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl overflow-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="p-3">نوم</th><th>SKU</th><th>بارکوډ</th><th>کټګوري</th><th>قیمت</th><th>موجودي</th><th>عرضه کوونکی</th><th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Suppliers -->
+      <section id="view-suppliers" class="view p-8 hidden">
+        <div class="bg-gray-100 p-6 rounded-xl mb-6">
+          <div class="flex gap-4">
+            <div class="relative flex-1">
+              <input id="suppSearch" class="p-3 rounded bg-gray-200 text-gray-800 w-full" placeholder="عرضه کوونکی/شمېره"/>
+              <div id="suppSearchItems" class="autocomplete-items hidden"></div>
+            </div>
+            <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="addSupplier">نوی عرضه کوونکی</button>
+          </div>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl overflow-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="p-3">نوم</th><th>ټیلیفون</th><th>پته</th><th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="supplierTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section id="view-reports" class="view p-8 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-gray-100 p-6 rounded-xl overflow-auto">
+            <h3 class="text-gray-600 text-lg">د ورځې/میاشتې پلور</h3>
+            <table class="w-full"><thead><tr><th>نیټه</th><th>bill</th><th>مشتری</th><th>ټول</th><th>عملیات</th></tr></thead><tbody id="salesReport"></tbody></table>
+          </div>
+          <div class="bg-gray-100 p-6 rounded-xl overflow-auto">
+            <h3 class="text-gray-600 text-lg">ټاپ محصولات</h3>
+            <table class="w-full"><thead><tr><th>محصول</th><th>مقدار</th><th>پلور</th></tr></thead><tbody id="topProducts"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="view-settings" class="view p-8 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-gray-100 p-6 rounded-xl">
+            <h3 class="text-gray-600 text-lg">SHOP information</h3>
+            <div class="grid gap-4 mt-4">
+              <input id="shopName" class="p-3 rounded bg-gray-200 text-gray-800" placeholder="shop name"/>
+              <input id="shopPhone" class="p-3 rounded bg-gray-200 text-gray-800" placeholder="mobile number"/>
+              <input id="shopAddress" class="p-3 rounded bg-gray-200 text-gray-800" placeholder="address"/>
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="saveShop">ساتل</button>
+            </div>
+          </div>
+          <div class="bg-gray-100 p-6 rounded-xl">
+            <h3 class="text-gray-600 text-lg">مالیه او رسید</h3>
+            <div class="grid grid-cols-2 gap-4 mt-4">
+              <label>VAT % <input id="vatRate" type="number" min="0" step="0.1" value="0" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+              <label>د رسید لوگو URL <input id="logoUrl" class="p-3 rounded bg-gray-200 text-gray-800" placeholder="https://"/></label>
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700 col-span-2" id="saveTax">ساتل</button>
+            </div>
+          </div>
+          <div class="bg-gray-100 p-6 rounded-xl">
+            <h3 class="text-gray-600 text-lg">امنیت او بیک‌اپ</h3>
+            <div class="grid gap-4 mt-4">
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="setPin">د تادیې PIN ټاکل</button>
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="backupNow">فوري بیک‌اپ</button>
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="restoreBtn">بیا رغول</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Receipt -->
+      <section id="receipt" class="bg-white text-black p-8 max-w-lg mx-auto rounded-xl hidden">
+        <div class="text-center">
+          <img id="rLogo" src="" alt="logo" class="max-h-[80px] mx-auto" style="display:none"/>
+          <h2 id="rShop" class="text-2xl font-bold">shop</h2>
+          <div id="rAddr" class="text-base">Netherlands</div>
+          <div id="rPhone" class="text-base">+31 685309506</div>
+          <div id="rCustomer" class="text-base"></div>
+          <div id="rDebt" class="text-base"></div>
+        </div>
+        <hr class="my-4">
+        <div id="rMeta" class="text-base"></div>
+        <table class="w-full text-base border-collapse mt-3">
+          <thead><tr><th class="text-start">Things</th><th>Qty</th><th>price</th><th>Total</th></tr></thead>
+          <tbody id="rItems"></tbody>
+        </table>
+        <hr class="my-4">
+        <div class="flex justify-between text-base"><span>Total</span><span id="rSub">0</span></div>
+        <div class="flex justify-between text-base"><span>Discount</span><span id="rDiscount">0</span></div>
+        <div class="flex justify-between text-base"><span>Tax</span><span id="rTax">0</span></div>
+        <div class="flex justify-between font-bold text-lg"><span>Total</span><span id="rTotal">0</span></div>
+        <div class="mt-4 text-center text-base">🌟Thanks _ visit again</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <dialog id="modalProduct">
+    <div class="modal-header"><strong class="text-xl">محصول</strong><button class="btn bg-gray-300 text-gray-800 rounded hover:bg-gray-400" onclick="modalProduct.close()">×</button></div>
+    <div class="modal-body grid grid-cols-2 gap-4">
+      <label>نوم <input id="mpName" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>کټګوري <input id="mpCategory" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>SKU <input id="mpSku" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>بارکوډ <input id="mpBarcode" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>د پیرود بیه <input id="mpCost" type="number" min="0" step="0.01" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>د پلور بیه <input id="mpPrice" type="number" min="0" step="0.01" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>موجودي <input id="mpStock" type="number" min="0" step="1" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>عرضه کوونکی <select id="mpSupplier" class="p-3 rounded bg-gray-200 text-gray-800"></select></label>
+      <label>انځور URL <input id="mpImg" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <div class="col-span-2 flex gap-4 justify-end mt-4">
+        <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="mpSave">ساتل</button>
+        <button class="btn bg-red-600 text-white rounded hover:bg-red-700 hidden" id="mpDelete">حذف کول</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modalCustomer">
+    <div class="modal-header"><strong class="text-xl">مشتری</strong><button class="btn bg-gray-300 text-gray-800 rounded hover:bg-gray-400" onclick="modalCustomer.close()">×</button></div>
+    <div class="modal-body grid grid-cols-2 gap-4">
+      <label>نوم <input id="mcName" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>ټیلیفون <input id="mcPhone" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label class="col-span-2">پته <input id="mcAddress" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <div class="col-span-2 flex gap-4 justify-end mt-4">
+        <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="mcSave">ساتل</button>
+        <button class="btn bg-red-600 text-white rounded hover:bg-red-700 hidden" id="mcDelete">حذف کول</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modalSupplier">
+    <div class="modal-header"><strong class="text-xl">عرضه کوونکی</strong><button class="btn bg-gray-300 text-gray-800 rounded hover:bg-gray-400" onclick="modalSupplier.close()">×</button></div>
+    <div class="modal-body grid grid-cols-2 gap-4">
+      <label>نوم <input id="msName" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>ټیلیفون <input id="msPhone" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label class="col-span-2">پته <input id="msAddress" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <div class="col-span-2 flex gap-4 justify-end mt-4">
+        <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="msSave">ساتل</button>
+        <button class="btn bg-red-600 text-white rounded hover:bg-red-700 hidden" id="msDelete">حذف کول</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modalDiscount">
+    <div class="modal-header"><strong class="text-xl">ډسکاونټ</strong><button class="btn bg-gray-300 text-gray-800 rounded hover:bg-gray-400" onclick="modalDiscount.close()">×</button></div>
+    <div class="modal-body grid grid-cols-2 gap-4">
+      <label>په ټول بیل % <input id="mdPercent" type="number" value="0" step="0.1" min="0" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>ثابت مقدار <input id="mdFixed" type="number" value="0" step="0.01" min="0" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <div class="col-span-2 flex gap-4 justify-end mt-4">
+        <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="mdApply">پلي کول</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modalPay">
+    <div class="modal-header"><strong class="text-xl">تادیه</strong><button class="btn bg-gray-300 text-gray-800 rounded hover:bg-gray-400" onclick="modalPay.close()">×</button></div>
+    <div class="modal-body grid grid-cols-2 gap-4">
+      <label>ټول <input id="payTotal" class="p-3 rounded bg-gray-200 text-gray-800" disabled></label>
+      <label>طریقه <select id="payMethod" class="p-3 rounded bg-gray-200 text-gray-800"><option>نغدې</option><option>کارت</option><option>موبایل پیسې</option></select></label>
+      <label>ورکړه شوې اندازه <input id="payGiven" type="number" step="0.01" value="0" class="p-3 rounded bg-gray-200 text-gray-800"></label>
+      <label>بیرته <input id="payChange" class="p-3 rounded bg-gray-200 text-gray-800" disabled></label>
+      <div class="col-span-2 flex gap-4 justify-end mt-4">
+        <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="payPrint">تایید او چاپ</button>
+        <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" id="payDownload">تایید او PDF</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modalProfile">
+    <div class="modal-header"><strong id="profileName" class="text-xl"></strong><button class="btn bg-gray-300 text-gray-800 rounded hover:bg-gray-400" onclick="modalProfile.close()">×</button></div>
+    <div class="modal-body">
+      <h3 class="text-xl font-semibold">د قرض تاریخچه</h3>
+      <table class="w-full border-collapse mt-4">
+        <thead><tr class="bg-gray-200"><th class="p-3">{{translations.date}}</th><th>{{translations.details}}</th><th>{{translations.amount}}</th><th>{{translations.type}}</th></tr></thead>
+        <tbody id="debtHistoryTableBody"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <input id="fileInput" type="file" accept=".json,.csv" class="hidden"/>
+
+  <script>
+  // Language translations
+  const translations = {
+    ps: {
+      customer: 'مشتری',
+      debt: 'قرض',
+      payment: 'قسط',
+      totalDebt: 'ټول قرض',
+      totalPaid: 'ورکړل شوی مقدار',
+      remaining: 'پاتې قرض',
+      status: 'حالت',
+      details: 'جزئیات',
+      cleared: 'ختم',
+      active: 'فعال',
+      overdue: 'له نیټې تېر',
+      date: 'نیټه',
+      amount: 'مقدار',
+      type: 'ډول',
+      noCustomers: 'مشتریان نشته',
+      noProducts: 'محصولات نشته',
+      noSuppliers: 'عرضه کوونکي نشته',
+      offline: 'آفلاین',
+      online: 'آنلاین',
+      confirmDelete: 'آیا تاسو یقیني یاست چې حذف کړئ؟',
+      selectCustomerFirst: 'لومړی مشتری غوره کړه',
+      outOfStock: 'محصول په سټاک کې نشته',
+      stockLimit: 'د سټاک حد ته رسیدلی',
+      cartEmpty: 'کارټ خالي دی',
+      saleHeld: 'بیل خوندي شو',
+      saleResumed: 'بیل فعاله شو',
+      noHeldSales: 'هیڅ خوندي شوي بیلونه نشته',
+      confirmClearCart: 'آیا تاسو یقیني یاست چې کارټ پاک کړئ؟',
+      enterPin: 'د تادیې PIN دننه کړئ',
+      invalidPin: 'ناسم PIN',
+      pinSaved: 'PIN خوندي شو',
+      saved: 'خوندي شو',
+      enterPinPrompt: 'نوی PIN دننه کړئ (۴-۶ عددي)',
+      generalCustomer: 'عمومي مشتری',
+      noSupplier: 'هیڅ عرضه کوونکی',
+      allCategories: 'ټولې کټګورۍ',
+      method: 'طریقه'
+    },
+    fa: {
+      customer: 'مشتری',
+      debt: 'قرض',
+      payment: 'اقساط',
+      totalDebt: 'مجموع قرض',
+      totalPaid: 'مقدار پرداخت شده',
+      remaining: 'قرض باقی مانده',
+      status: 'وضعیت',
+      details: 'جزئیات',
+      cleared: 'تسویه شده',
+      active: 'فعال',
+      overdue: 'سررسید گذشته',
+      date: 'تاریخ',
+      amount: 'مقدار',
+      type: 'نوع',
+      noCustomers: 'مشتری وجود ندارد',
+      noProducts: 'محصولات وجود ندارد',
+      noSuppliers: 'تامین‌کننده وجود ندارد',
+      offline: 'آفلاین',
+      online: 'آنلاین',
+      confirmDelete: 'آیا مطمئن هستید که حذف کنید؟',
+      selectCustomerFirst: 'ابتدا مشتری را انتخاب کنید',
+      outOfStock: 'محصول در انبار موجود نیست',
+      stockLimit: 'به حد موجودی انبار رسیده است',
+      cartEmpty: 'سبد خرید خالی است',
+      saleHeld: 'فاکتور ذخیره شد',
+      saleResumed: 'فاکتور فعال شد',
+      noHeldSales: 'هیچ فاکتور ذخیره‌شده‌ای وجود ندارد',
+      confirmClearCart: 'آیا مطمئن هستید که سبد خرید را پاک کنید؟',
+      enterPin: 'پین پرداخت را وارد کنید',
+      invalidPin: 'پین نامعتبر',
+      pinSaved: 'پین ذخیره شد',
+      saved: 'ذخیره شد',
+      enterPinPrompt: 'پین جدید وارد کنید (۴-۶ رقمی)',
+      generalCustomer: 'مشتری عمومی',
+      noSupplier: 'بدون تامین‌کننده',
+      allCategories: 'همه دسته‌بندی‌ها',
+      method: 'روش'
+    },
+    en: {
+      customer: 'Customer',
+      debt: 'Debt',
+      payment: 'Payment',
+      totalDebt: 'Total Debt',
+      totalPaid: 'Total Paid',
+      remaining: 'Remaining Debt',
+      status: 'Status',
+      details: 'Details',
+      cleared: 'Cleared',
+      active: 'Active',
+      overdue: 'Overdue',
+      date: 'Date',
+      amount: 'Amount',
+      type: 'Type',
+      noCustomers: 'No customers',
+      noProducts: 'No products',
+      noSuppliers: 'No suppliers',
+      offline: 'Offline',
+      online: 'Online',
+      confirmDelete: 'Are you sure you want to delete?',
+      selectCustomerFirst: 'Select a customer first',
+      outOfStock: 'Product out of stock',
+      stockLimit: 'Reached stock limit',
+      cartEmpty: 'Cart is empty',
+      saleHeld: 'Sale held',
+      saleResumed: 'Sale resumed',
+      noHeldSales: 'No held sales',
+      confirmClearCart: 'Are you sure you want to clear the cart?',
+      enterPin: 'Enter payment PIN',
+      invalidPin: 'Invalid PIN',
+      pinSaved: 'PIN saved',
+      saved: 'Saved',
+      enterPinPrompt: 'Enter new PIN (4-6 digits)',
+      generalCustomer: 'General Customer',
+      noSupplier: 'No Supplier',
+      allCategories: 'All Categories',
+      method: 'Method'
+    }
+  };
+
+  // Database
+  const DB = {
+    load() {
+      const d = JSON.parse(localStorage.getItem('shopdb') || '{}');
+      return Object.assign({
+        meta: { shopName: 'زما سټور', phone: '', address: '', logo: '', vat: 0, pin: '', language: 'ps' },
+        products: [], customers: [], suppliers: [], sales: [], holds: [], transactions: []
+      }, d);
+    },
+    save() {
+      localStorage.setItem('shopdb', JSON.stringify(state.db));
+      if (navigator.serviceWorker?.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'SAVE', data: state.db });
+      }
+    }
+  };
+
+  const state = {
+    db: DB.load(),
+    view: 'dashboard',
+    editingProduct: null,
+    editingCustomer: null,
+    editingSupplier: null,
+    cart: { items: [], discount: { percent: 0, fixed: 0 }, customerId: null },
+    filteredProducts: [],
+    lastSale: null
+  };
+
+  // Elements
+  const el = sel => document.querySelector(sel);
+  const fmt = n => Number(n || 0).toLocaleString('fa-AF', { maximumFractionDigits: 2 });
+  const uid = () => 'INV-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const generateCustomerId = () => 'C' + Math.floor(1000 + Math.random() * 9000);
+
+  // Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').then(reg => {
+      navigator.serviceWorker.addEventListener('message', e => {
+        el('#onlineStatus').textContent = e.data.type === 'OFFLINE' ? translations[state.db.meta.language].offline : translations[state.db.meta.language].online;
+        el('#onlineStatus').style.color = e.data.type === 'OFFLINE' ? '#ef4444' : '#22c55e';
+      });
+    });
+  }
+
+  // Auto-complete
+  function setupAutocomplete(inputId, itemsId, dataSource, renderFn, selectFn) {
+    const input = el(`#${inputId}`);
+    const items = el(`#${itemsId}`);
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      if (!q) { items.classList.add('hidden'); return; }
+      const results = dataSource().filter(item =>
+        Object.values(item).some(val => (val || '').toString().toLowerCase().includes(q))
+      ).slice(0, 10);
+      items.innerHTML = results.map(item => `<div onclick="${selectFn}('${item.id}')">${item.name}</div>`).join('');
+      items.classList.toggle('hidden', !results.length);
+    });
+    input.addEventListener('blur', () => setTimeout(() => items.classList.add('hidden'), 200));
+  }
+
+  // Navigation
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('bg-gray-300', 'border-cyan-600'));
+      b.classList.add('bg-gray-300', 'border-cyan-600');
+      state.view = b.dataset.view;
+      document.querySelectorAll('.view').forEach(x => x.classList.add('hidden'));
+      el('#view-' + state.view).classList.remove('hidden');
+      if (state.view === 'pos') renderCatalog();
+      if (state.view === 'dashboard') renderDashboard();
+      if (state.view === 'products') renderProducts();
+      if (state.view === 'customers') renderCustomers();
+      if (state.view === 'suppliers') renderSuppliers();
+      if (state.view === 'reports') renderReports();
+    };
+  });
+
+  // Customer Debt Management
+  function calculateCustomerTotals(customerId) {
+    const customerTx = state.db.transactions.filter(tx => tx.customerId === customerId);
+    const totalDebt = customerTx.filter(tx => tx.type === 'debt').reduce((sum, tx) => sum + tx.amount, 0);
+    const totalPaid = customerTx.filter(tx => tx.type === 'payment').reduce((sum, tx) => sum + tx.amount, 0);
+    const remainingDebt = totalDebt - totalPaid;
+    return { totalDebt, totalPaid, remainingDebt };
+  }
+
+  function checkDueDate(date) {
+    const today = new Date();
+    const debtDate = new Date(date);
+    const diffDays = Math.floor((today - debtDate) / (1000 * 60 * 60 * 24));
+    return diffDays >= 30 ? 'overdue' : 'active';
+  }
+
+  function customerTx(customerId) {
+    return state.db.transactions.filter(tx => tx.customerId === customerId);
+  }
+
+  function showProfile(customerId) {
+    const customer = state.db.customers.find(c => c.id === customerId);
+    el('#profileName').textContent = `${customer.name} (${customer.id})`;
+    el('#debtHistoryTableBody').innerHTML = customerTx(customerId).map(tx => `
+      <tr>
+        <td class="p-3">${new Date(tx.date).toLocaleString('fa-AF')}</td>
+        <td class="p-3">${tx.details || '-'}</td>
+        <td class="p-3">${fmt(tx.amount)}</td>
+        <td class="p-3">${translations[state.db.meta.language][tx.type]}</td>
+      </tr>`).join('');
+    modalProfile.showModal();
+  }
+
+  function updateCustomerDropdowns() {
+    const csel = el('#customerSelect');
+    const dsel = el('#debtCustomerSelect');
+    const psel = el('#paymentCustomerSelect');
+    [csel, dsel, psel].forEach(sel => {
+      sel.innerHTML = `<option value="">${translations[state.db.meta.language].customer} غوره کړه</option>` +
+        state.db.customers.map(c => `<option value="${c.id}">${c.name} (${c.id})</option>`).join('');
+    });
+    csel.value = state.cart.customerId || '';
+  }
+
+  let chartInstance;
+  function updateChart() {
+    const debtData = state.db.customers.map(customer => calculateCustomerTotals(customer.id).totalDebt);
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(el('#debtChart'), {
+      type: 'bar',
+      data: {
+        labels: state.db.customers.map(c => c.name),
+        datasets: [{
+          label: translations[state.db.meta.language].totalDebt,
+          data: debtData,
+          backgroundColor: 'rgba(75, 192, 192, 0.5)',
+          borderColor: 'rgba(75, 192, 192, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+  }
+
+  function renderCustomers() {
+    updateCustomerDropdowns();
+    const q = el('#custSearch').value.trim().toLowerCase();
+    const rows = state.db.customers.filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.phone || '').includes(q))
+      .map(c => {
+        const { totalDebt, totalPaid, remainingDebt } = calculateCustomerTotals(c.id);
+        const status = remainingDebt === 0 ? 'cleared' : checkDueDate(customerTx(c.id).slice(-1)[0]?.date || new Date());
+        return `
+          <tr class="${status === 'cleared' ? 'bg-green-100' : status === 'overdue' ? 'bg-red-100' : ''}">
+            <td class="p-3">${c.id}</td>
+            <td class="p-3">${c.name}</td>
+            <td class="p-3">${fmt(totalDebt)}</td>
+            <td class="p-3">${fmt(totalPaid)}</td>
+            <td class="p-3">${fmt(remainingDebt)}</td>
+            <td class="p-3">${translations[state.db.meta.language][status]}</td>
+            <td class="p-3"><button class="btn bg-blue-600 text-white rounded hover:bg-blue-700" onclick="showProfile('${c.id}')">${translations[state.db.meta.language].details}</button></td>
+            <td class="p-3">
+              <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" onclick="editCustomer('${c.id}')">ترمیم</button>
+              <button class="btn bg-red-600 text-white rounded hover:bg-red-700" onclick="deleteCustomer('${c.id}')">حذف</button>
+            </td>
+          </tr>`;
+      }).join('');
+    el('#customerTableBody').innerHTML = rows || `<tr><td colspan="8" class="text-gray-600 p-3">${translations[state.db.meta.language].noCustomers}</td></tr>`;
+    updateChart();
+  }
+
+  // Products
+  function renderCatalog() {
+    const q = el('#posSearch').value.trim().toLowerCase();
+    const cat = el('#categoryFilter').value;
+    const arr = state.db.products.filter(p =>
+      (!q || (p.name || '').toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q) || (p.barcode || '').includes(q)) &&
+      (!cat || p.category === cat)
+    );
+    el('#productGrid').innerHTML = arr.map(p => `
+      <div class="bg-gray-100 p-4 rounded-xl cursor-pointer hover:bg-gray-200 flex flex-col" onclick='addToCart("${p.id}")'>
+        <div class="h-32 rounded-lg bg-gray-200 flex items-center justify-center overflow-hidden">
+          ${p.image ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover"/>` : '🛍️'}
+        </div>
+        <div class="font-bold text-lg mt-2 truncate">${p.name || ''}</div>
+        <div class="flex justify-between text-base text-gray-600 mt-1">
+          <span>${p.category || '-'}</span>
+          <strong>${fmt(p.price)}</strong>
+        </div>
+      </div>`).join('') || `<div class="text-gray-600">${translations[state.db.meta.language].noProducts}</div>`;
+    const cats = [...new Set(state.db.products.map(p => p.category).filter(Boolean))];
+    el('#categoryFilter').innerHTML = `<option value="">${translations[state.db.meta.language].allCategories}</option>` + cats.map(c => `<option>${c}</option>`).join('');
+    updateCustomerDropdowns();
+    el('#posSearch').disabled = !state.cart.customerId;
+    el('#categoryFilter').disabled = !state.cart.customerId;
+    el('#mpSupplier').innerHTML = `<option value="">${translations[state.db.meta.language].noSupplier}</option>` + state.db.suppliers.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    renderCart();
+  }
+
+  function renderProducts() {
+    const q = el('#prodSearch').value.trim().toLowerCase();
+    const rows = state.db.products.filter(p => !q || [p.name, p.barcode, p.sku].some(x => (x || '').toLowerCase().includes(q)))
+      .map(p => `
+        <tr>
+          <td class="p-3">${p.name || ''}</td><td>${p.sku || ''}</td><td>${p.barcode || ''}</td>
+          <td>${p.category || ''}</td><td>${fmt(p.price)}</td><td>${p.stock || 0}</td>
+          <td>${(state.db.suppliers.find(s => s.id === p.supplierId) || {}).name || '-'}</td>
+          <td class="p-3">
+            <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" onclick='editProduct("${p.id}")'>ترمیم</button>
+            <button class="btn bg-red-600 text-white rounded hover:bg-red-700" onclick='deleteProduct("${p.id}")'>حذف</button>
+          </td>
+        </tr>`).join('');
+    el('#productTable').innerHTML = rows || `<tr><td colspan="8" class="text-gray-600 p-3">${translations[state.db.meta.language].noProducts}</td></tr>`;
+  }
+
+  function editProduct(id) {
+    state.editingProduct = state.db.products.find(p => p.id === id) || { id: 'P-' + Date.now() };
+    const p = state.editingProduct;
+    el('#mpName').value = p.name || '';
+    el('#mpCategory').value = p.category || '';
+    el('#mpSku').value = p.sku || '';
+    el('#mpBarcode').value = p.barcode || '';
+    el('#mpCost').value = p.cost || 0;
+    el('#mpPrice').value = p.price || 0;
+    el('#mpStock').value = p.stock || 0;
+    el('#mpImg').value = p.image || '';
+    el('#mpSupplier').value = p.supplierId || '';
+    el('#mpDelete').classList.toggle('hidden', !p.id.startsWith('P-'));
+    modalProduct.showModal();
+  }
+
+  function deleteProduct(id) {
+    if (confirm(translations[state.db.meta.language].confirmDelete)) {
+      state.db.products = state.db.products.filter(p => p.id !== id);
+      DB.save();
+      renderProducts();
+      renderCatalog();
+      renderDashboard();
+    }
+  }
+
+  function addToCart(pid) {
+    if (!state.cart.customerId) {
+      alert(translations[state.db.meta.language].selectCustomerFirst);
+      return;
+    }
+    const p = state.db.products.find(x => x.id === pid);
+    if (!p || p.stock <= 0) {
+      alert(translations[state.db.meta.language].outOfStock);
+      return;
+    }
+    let item = state.cart.items.find(i => i.pid === pid);
+    if (!item) {
+      item = { pid, name: p.name, price: +p.price || 0, qty: 1, discount: 0 };
+      state.cart.items.push(item);
+    } else {
+      if (item.qty >= p.stock) {
+        alert(translations[state.db.meta.language].stockLimit);
+        return;
+      }
+      item.qty++;
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    el('#cartList').innerHTML = state.cart.items.map((i, idx) => `
+      <div class="grid grid-cols-[1fr_100px_120px_40px] gap-4 items-center p-3 border-b border-gray-300">
+        <div class="text-lg">${i.name}</div>
+        <input type="number" min="1" max="${state.db.products.find(p => p.id === i.pid)?.stock || 1}" value="${i.qty}" onchange="qtyChange(${idx},this.value)" class="p-3 rounded bg-gray-200 text-gray-800">
+        <input type="number" step="0.01" value="${i.price}" onchange="priceChange(${idx},this.value)" class="p-3 rounded bg-gray-200 text-gray-800">
+        <button class="btn bg-gray-300 text-gray-800 rounded hover:bg-gray-400" onclick="removeItem(${idx})">🗑️</button>
+      </div>`).join('') || `<div class="text-gray-600">${translations[state.db.meta.language].cartEmpty}</div>`;
+    const sub = state.cart.items.reduce((s, i) => s + i.qty * i.price, 0);
+    const d = Math.min(sub, (sub * (state.cart.discount.percent || 0) / 100) + (state.cart.discount.fixed || 0));
+    const vat = ((state.db.meta.vat || 0) / 100) * (sub - d);
+    const grand = sub - d + vat;
+    el('#subTotal').textContent = fmt(sub);
+    el('#discountTotal').textContent = fmt(d);
+    el('#taxTotal').textContent = fmt(vat);
+    el('#grandTotal').textContent = fmt(grand);
+  }
+
+  function qtyChange(i, v) {
+    const max = state.db.products.find(p => p.id === state.cart.items[i].pid)?.stock || 1;
+    state.cart.items[i].qty = Math.min(Math.max(1, +v || 1), max);
+    renderCart();
+  }
+
+  function priceChange(i, v) {
+    state.cart.items[i].price = Math.max(0, +v || 0);
+    renderCart();
+  }
+
+  function removeItem(i) {
+    state.cart.items.splice(i, 1);
+    renderCart();
+  }
+
+  // Customers
+  function editCustomer(id) {
+    state.editingCustomer = state.db.customers.find(c => c.id === id) || { id: generateCustomerId() };
+    const c = state.editingCustomer;
+    el('#mcName').value = c.name || '';
+    el('#mcPhone').value = c.phone || '';
+    el('#mcAddress').value = c.address || '';
+    el('#mcDelete').classList.toggle('hidden', !c.id.startsWith('C'));
+    modalCustomer.showModal();
+  }
+
+  function deleteCustomer(id) {
+    if (confirm(translations[state.db.meta.language].confirmDelete)) {
+      state.db.customers = state.db.customers.filter(c => c.id !== id);
+      state.db.sales = state.db.sales.map(s => s.customerId === id ? { ...s, customerId: '' } : s);
+      state.db.transactions = state.db.transactions.filter(tx => tx.customerId !== id);
+      state.cart.customerId = state.cart.customerId === id ? null : state.cart.customerId;
+      DB.save();
+      renderCustomers();
+      renderCatalog();
+      renderDashboard();
+      renderReports();
+    }
+  }
+
+  // Suppliers
+  function renderSuppliers() {
+    const q = el('#suppSearch').value.trim().toLowerCase();
+    const rows = state.db.suppliers.filter(s => !q || (s.name || '').toLowerCase().includes(q) || (s.phone || '').includes(q))
+      .map(s => `
+        <tr>
+          <td class="p-3">${s.name}</td><td>${s.phone || ''}</td><td>${s.address || ''}</td>
+          <td class="p-3">
+            <button class="btn bg-teal-600 text-white rounded hover:bg-teal-700" onclick="editSupplier('${s.id}')">ترمیم</button>
+            <button class="btn bg-red-600 text-white rounded hover:bg-red-700" onclick="deleteSupplier('${s.id}')">حذف</button>
+          </td>
+        </tr>`).join('');
+    el('#supplierTable').innerHTML = rows || `<tr><td colspan="4" class="text-gray-600 p-3">${translations[state.db.meta.language].noSuppliers}</td></tr>`;
+  }
+
+  function editSupplier(id) {
+    state.editingSupplier = state.db.suppliers.find(s => s.id === id) || { id: 'S-' + Date.now() };
+    const s = state.editingSupplier;
+    el('#msName').value = s.name || '';
+    el('#msPhone').value = s.phone || '';
+    el('#msAddress').value = s.address || '';
+    el('#msDelete').classList.toggle('hidden', !s.id.startsWith('S-'));
+    modalSupplier.showModal();
+  }
+
+  function deleteSupplier(id) {
+    if (confirm(translations[state.db.meta.language].confirmDelete)) {
+      state.db.suppliers = state.db.suppliers.filter(s => s.id !== id);
+      state.db.products = state.db.products.map(p => p.supplierId === id ? { ...p, supplierId: '' } : p);
+      DB.save();
+      renderSuppliers();
+      renderProducts();
+      renderCatalog();
+    }
+  }
+
+  // Sales
+  function openPay() {
+    if (!state.cart.customerId) {
+      alert(translations[state.db.meta.language].selectCustomerFirst);
+      return;
+    }
+    if (!state.cart.items.length) {
+      alert(translations[state.db.meta.language].cartEmpty);
+      return;
+    }
+    if (state.db.meta.pin && prompt(translations[state.db.meta.language].enterPin) !== state.db.meta.pin) {
+      alert(translations[state.db.meta.language].invalidPin);
+      return;
+    }
+    const sub = state.cart.items.reduce((s, i) => s + i.qty * i.price, 0);
+    const d = Math.min(sub, (sub * (state.cart.discount.percent || 0) / 100) + (state.cart.discount.fixed || 0));
+    const vat = ((state.db.meta.vat || 0) / 100) * (sub - d);
+    const grand = sub - d + vat;
+    el('#payTotal').value = fmt(grand);
+    el('#payGiven').value = grand;
+    el('#payChange').value = 0;
+    modalPay.showModal();
+  }
+
+  function confirmPay(saveSale = true, print = false, download = false) {
+    const total = +el('#payTotal').value.replace(/[,\u066B\u066C]/g, '');
+    const given = +el('#payGiven').value || 0;
+    const change = Math.max(0, given - total);
+    const method = el('#payMethod').value;
+    el('#payChange').value = fmt(change);
+    const saleId = uid();
+    const sale = {
+      id: saleId,
+      date: new Date().toISOString(),
+      customerId: state.cart.customerId || '',
+      items: state.cart.items.map(i => ({ ...i })),
+      discount: { ...state.cart.discount },
+      method,
+      total
+    };
+    if (saveSale) {
+      state.db.sales.unshift(sale);
+      sale.items.forEach(i => {
+        const p = state.db.products.find(x => x.id === i.pid);
+        if (p) p.stock = Math.max(0, (+p.stock || 0) - (+i.qty || 0));
+      });
+      if (state.cart.customerId && method === 'موبایل پیسې' && given < total) {
+        const debtAmount = total - given;
+        state.db.transactions.push({
+          customerId: state.cart.customerId,
+          date: new Date().toISOString(),
+          details: `bill#${saleId} قرض`,
+          amount: debtAmount,
+          type: 'debt'
+        });
+      }
+      DB.save();
+    }
+    state.lastSale = sale;
+    buildReceipt(sale);
+    if (print) window.print();
+    if (download) {
+      const element = el('#receipt');
+      html2pdf().from(element).set({
+        margin: 10,
+        filename: `bill_${saleId}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).save();
+    }
+    if (saveSale) {
+      state.cart = { items: [], discount: { percent: 0, fixed: 0 }, customerId: null };
+      renderCatalog();
+      renderCustomers();
+      renderDashboard();
+      renderReports();
+      modalPay.close();
+    }
+  }
+
+  function deleteSale(id) {
+    if (confirm(translations[state.db.meta.language].confirmDelete)) {
+      const sale = state.db.sales.find(s => s.id === id);
+      if (sale) {
+        sale.items.forEach(i => {
+          const p = state.db.products.find(x => x.id === i.pid);
+          if (p) p.stock = (+p.stock || 0) + (+i.qty || 0);
+        });
+        state.db.sales = state.db.sales.filter(s => s.id !== id);
+        DB.save();
+        renderDashboard();
+        renderReports();
+      }
+    }
+  }
+
+  function buildReceipt(s) {
+    const m = state.db.meta;
+    el('#rLogo').style.display = m.logo ? 'block' : 'none';
+    el('#rLogo').src = m.logo || '';
+    el('#rShop').textContent = m.shopName || '';
+    el('#rAddr').textContent = m.address || '';
+    el('#rPhone').textContent = m.phone || '';
+    el('#rCustomer').textContent = `${translations[state.db.meta.language].customer}: ${customerName(s.customerId)}`;
+    const { totalDebt, totalPaid, remainingDebt } = calculateCustomerTotals(s.customerId);
+    el('#rDebt').textContent = `${translations[state.db.meta.language].remaining}: ${fmt(remainingDebt)}`;
+    el('#rMeta').innerHTML = `bill #: ${s.id} — ${translations[state.db.meta.language].date}: ${new Date(s.date).toLocaleString('fa-AF')} — ${translations[state.db.meta.language].method}: ${s.method}`;
+    const sub = s.items.reduce((sum, i) => sum + i.qty * i.price, 0);
+    const d = Math.min(sub, (sub * (s.discount.percent || 0) / 100) + (s.discount.fixed || 0));
+    const vat = ((m.vat || 0) / 100) * (sub - d);
+    const grand = sub - d + vat;
+    el('#rItems').innerHTML = s.items.map(i => `
+      <tr>
+        <td>${i.name}</td>
+        <td class="text-center">${i.qty}</td>
+        <td class="text-center">${fmt(i.price)}</td>
+        <td class="text-end">${fmt(i.qty * i.price)}</td>
+      </tr>`).join('');
+    el('#rSub').textContent = fmt(sub);
+    el('#rDiscount').textContent = fmt(d);
+    el('#rTax').textContent = fmt(vat);
+    el('#rTotal').textContent = fmt(grand);
+    el('#receipt').classList.remove('hidden');
+  }
+
+  // Reports / Dashboard
+  function renderDashboard() {
+    const today = new Date().toISOString().slice(0, 10);
+    const todays = state.db.sales.filter(s => s.date.slice(0, 10) === today);
+    const salesSum = todays.reduce((a, s) => a + s.total, 0);
+    const profit = todays.reduce((a, s) => a + s.items.reduce((x, i) => {
+      const p = state.db.products.find(pp => pp.id === i.pid);
+      const cost = p ? +p.cost || 0 : 0;
+      return x + (i.price - cost) * i.qty;
+    }, 0), 0);
+    el('#kpiSales').textContent = fmt(salesSum);
+    el('#kpiProfit').textContent = fmt(profit);
+    const agg = {};
+    state.db.sales.forEach(s => s.items.forEach(i => {
+      agg[i.pid] = agg[i.pid] || { name: i.name, qty: 0 };
+      agg[i.pid].qty += +i.qty;
+    }));
+    const top = Object.values(agg).sort((a, b) => b.qty - a.qty)[0];
+    el('#kpiTop').textContent = top ? `${top.name} (${top.qty})` : '–';
+    const lows = state.db.products.filter(p => (+p.stock || 0) <= 5);
+    el('#kpiLow').textContent = lows.length;
+    el('#recentSales').innerHTML = state.db.sales.slice(0, 20).map(s => `
+      <tr>
+        <td class="p-3">${new Date(s.date).toLocaleString('fa-AF')}</td>
+        <td class="p-3">${s.id}</td>
+        <td class="p-3">${customerName(s.customerId)}</td>
+        <td class="p-3">${fmt(s.total)}</td>
+        <td class="p-3"><button class="btn bg-red-600 text-white rounded hover:bg-red-700" onclick="deleteSale('${s.id}')">${translations[state.db.meta.language].delete}</button></td>
+      </tr>`).join('') || `<tr><td colspan="5" class="text-gray-600 p-3">–</td></tr>`;
+    el('#lowStock').innerHTML = lows.map(p => `
+      <tr><td class="p-3">${p.name}</td><td>${p.sku || ''}</td><td>${p.stock || 0}</td></tr>`).join('') || `<tr><td colspan="3" class="text-gray-600 p-3">–</td></tr>`;
+  }
+
+  function renderReports() {
+    el('#salesReport').innerHTML = state.db.sales.map(s => `
+      <tr>
+        <td class="p-3">${new Date(s.date).toLocaleDateString('fa-AF')}</td>
+        <td class="p-3">${s.id}</td>
+        <td class="p-3">${customerName(s.customerId)}</td>
+        <td class="p-3">${fmt(s.total)}</td>
+        <td class="p-3"><button class="btn bg-red-600 text-white rounded hover:bg-red-700" onclick="deleteSale('${s.id}')">${translations[state.db.meta.language].delete}</button></td>
+      </tr>`).join('') || `<tr><td colspan="5" class="text-gray-600 p-3">–</td></tr>`;
+    const agg = {};
+    state.db.sales.forEach(s => s.items.forEach(i => {
+      agg[i.pid] = agg[i.pid] || { name: i.name, qty: 0, sales: 0 };
+      agg[i.pid].qty += +i.qty;
+      agg[i.pid].sales += i.qty * i.price;
+    }));
+    const rows = Object.values(agg).sort((a, b) => b.qty - a.qty).slice(0, 50)
+      .map(a => `<tr><td class="p-3">${a.name}</td><td>${a.qty}</td><td>${fmt(a.sales)}</td></tr>`).join('');
+    el('#topProducts').innerHTML = rows || `<tr><td colspan="3" class="text-gray-600 p-3">–</td></tr>`;
+  }
+
+  // Helpers
+  function customerName(id) {
+    return (state.db.customers.find(c => c.id === id) || {}).name || translations[state.db.meta.language].generalCustomer;
+  }
+
+  // Events
+  el('#languageSelect').onchange = e => {
+    state.db.meta.language = e.target.value;
+    DB.save();
+    updateCustomerDropdowns();
+    renderCustomers();
+    renderCatalog();
+    renderDashboard();
+    renderReports();
+    renderSuppliers();
+  };
+
+  el('#newProductQuick').onclick = () => { state.editingProduct = null; editProduct(); };
+  el('#addProduct').onclick = () => { state.editingProduct = null; editProduct(); };
+  el('#mpSave').onclick = () => {
+    const p = state.editingProduct || { id: 'P-' + Date.now() };
+    p.name = el('#mpName').value;
+    p.category = el('#mpCategory').value;
+    p.sku = el('#mpSku').value;
+    p.barcode = el('#mpBarcode').value;
+    p.cost = +el('#mpCost').value || 0;
+    p.price = +el('#mpPrice').value || 0;
+    p.stock = +el('#mpStock').value || 0;
+    p.image = el('#mpImg').value;
+    p.supplierId = el('#mpSupplier').value || '';
+    const idx = state.db.products.findIndex(x => x.id === p.id);
+    if (idx >= 0) state.db.products[idx] = p; else state.db.products.unshift(p);
+    DB.save();
+    modalProduct.close();
+    renderProducts();
+    renderCatalog();
+    renderDashboard();
+  };
+  el('#mpDelete').onclick = () => deleteProduct(state.editingProduct.id);
+
+  el('#newCustomer').onclick = () => { state.editingCustomer = null; editCustomer(); };
+  el('#addCustomer').onclick = () => { state.editingCustomer = null; editCustomer(); };
+  el('#mcSave').onclick = () => {
+    const c = state.editingCustomer || { id: generateCustomerId() };
+    c.name = el('#mcName').value;
+    c.phone = el('#mcPhone').value;
+    c.address = el('#mcAddress').value;
+    const idx = state.db.customers.findIndex(x => x.id === c.id);
+    if (idx >= 0) state.db.customers[idx] = c; else state.db.customers.unshift(c);
+    DB.save();
+    modalCustomer.close();
+    renderCustomers();
+    renderCatalog();
+  };
+  el('#mcDelete').onclick = () => deleteCustomer(state.editingCustomer.id);
+
+  el('#addSupplier').onclick = () => { state.editingSupplier = null; editSupplier(); };
+  el('#msSave').onclick = () => {
+    const s = state.editingSupplier || { id: 'S-' + Date.now() };
+    s.name = el('#msName').value;
+    s.phone = el('#msPhone').value;
+    s.address = el('#msAddress').value;
+    const idx = state.db.suppliers.findIndex(x => x.id === s.id);
+    if (idx >= 0) state.db.suppliers[idx] = s; else state.db.suppliers.unshift(s);
+    DB.save();
+    modalSupplier.close();
+    renderSuppliers();
+    renderProducts();
+    renderCatalog();
+  };
+  el('#msDelete').onclick = () => deleteSupplier(state.editingSupplier.id);
+
+  el('#customerSelect').onchange = e => {
+    state.cart.customerId = e.target.value || null;
+    el('#posSearch').disabled = !state.cart.customerId;
+    el('#categoryFilter').disabled = !state.cart.customerId;
+    renderCatalog();
+  };
+
+  el('#debtForm').onsubmit = e => {
+    e.preventDefault();
+    const customerId = el('#debtCustomerSelect').value;
+    const date = el('#debtDate').value || new Date().toISOString().slice(0, 16);
+    const details = el('#debtDetails').value;
+    const amount = parseFloat(el('#debtAmount').value);
+    state.db.transactions.push({ customerId, date, details, amount, type: 'debt' });
+    DB.save();
+    renderCustomers();
+    el('#debtForm').reset();
+  };
+
+  el('#paymentForm').onsubmit = e => {
+    e.preventDefault();
+  } 
+    el('#paymentForm').onsubmit = e => {
+    e.preventDefault();
+    const customerId = el('#paymentCustomerSelect').value;
+    const date = el('#paymentDate').value || new Date().toISOString().slice(0, 16);
+    const amount = parseFloat(el('#paymentAmount').value);
+    state.db.transactions.push({ customerId, date, details: `قسط ورکړه`, amount, type: 'payment' });
+    DB.save();
+    renderCustomers();
+    el('#paymentForm').reset();
+  };
+
+  el('#discountBtn').onclick = () => {
+    el('#mdPercent').value = state.cart.discount.percent || 0;
+    el('#mdFixed').value = state.cart.discount.fixed || 0;
+    modalDiscount.showModal();
+  };
+
+  el('#mdApply').onclick = () => {
+    state.cart.discount = {
+      percent: +el('#mdPercent').value || 0,
+      fixed: +el('#mdFixed').value || 0
+    };
+    modalDiscount.close();
+    renderCart();
+  };
+
+  el('#payBtn').onclick = openPay;
+
+  el('#payGiven').oninput = () => {
+    const total = +el('#payTotal').value.replace(/[,\u066B\u066C]/g, '');
+    const given = +el('#payGiven').value || 0;
+    el('#payChange').value = fmt(Math.max(0, given - total));
+  };
+
+  el('#payPrint').onclick = () => confirmPay(true, true);
+  el('#payDownload').onclick = () => confirmPay(true, false, true);
+
+  el('#clearCart').onclick = () => {
+    if (confirm(translations[state.db.meta.language].confirmClearCart)) {
+      state.cart = { items: [], discount: { percent: 0, fixed: 0 }, customerId: state.cart.customerId };
+      renderCart();
+    }
+  };
+
+  el('#holdSale').onclick = () => {
+    if (!state.cart.items.length) {
+      alert(translations[state.db.meta.language].cartEmpty);
+      return;
+    }
+    state.db.holds.push({ ...state.cart, id: uid() });
+    DB.save();
+    state.cart = { items: [], discount: { percent: 0, fixed: 0 }, customerId: null };
+    alert(translations[state.db.meta.language].saleHeld);
+    renderCatalog();
+    renderCart();
+  };
+
+  el('#resumeSale').onclick = () => {
+    if (!state.db.holds.length) {
+      alert(translations[state.db.meta.language].noHeldSales);
+      return;
+    }
+    state.cart = state.db.holds.shift();
+    DB.save();
+    el('#customerSelect').value = state.cart.customerId || '';
+    alert(translations[state.db.meta.language].saleResumed);
+    renderCatalog();
+    renderCart();
+  };
+
+  el('#saveShop').onclick = () => {
+    state.db.meta.shopName = el('#shopName').value;
+    state.db.meta.phone = el('#shopPhone').value;
+    state.db.meta.address = el('#shopAddress').value;
+    DB.save();
+    alert(translations[state.db.meta.language].saved);
+  };
+
+  el('#saveTax').onclick = () => {
+    state.db.meta.vat = +el('#vatRate').value || 0;
+    state.db.meta.logo = el('#logoUrl').value;
+    DB.save();
+    alert(translations[state.db.meta.language].saved);
+    renderCart();
+  };
+
+  el('#setPin').onclick = () => {
+    const pin = prompt(translations[state.db.meta.language].enterPinPrompt);
+    if (pin && /^[0-9]{4,6}$/.test(pin)) {
+      state.db.meta.pin = pin;
+      DB.save();
+      alert(translations[state.db.meta.language].pinSaved);
+    } else {
+      alert(translations[state.db.meta.language].invalidPin);
+    }
+  };
+
+  el('#backupNow').onclick = () => {
+    const data = JSON.stringify(state.db);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  el('#exportBtn').onclick = el('#backupNow').onclick;
+
+  el('#importBtn').onclick = () => el('#fileInput').click();
+
+  el('#fileInput').onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        state.db = { ...DB.load(), ...data };
+        DB.save();
+        renderDashboard();
+        renderProducts();
+        renderCustomers();
+        renderSuppliers();
+        renderCatalog();
+        renderReports();
+        alert(translations[state.db.meta.language].saved);
+      } catch (err) {
+        alert('ناسم فایل فارمټ');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  el('#restoreBtn').onclick = () => el('#fileInput').click();
+
+  el('#voiceInput').onclick = () => {
+    if (!('webkitSpeechRecognition' in window)) {
+      alert('ویب غږ پیژندنه ستاسو براوزر کې ملاتړ نه کیږي');
+      return;
+    }
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = state.db.meta.language === 'en' ? 'en-US' : 'fa-IR';
+    recognition.onresult = e => {
+      el('#debtDetails').value = e.results[0][0].transcript;
+    };
+    recognition.start();
+  };
+
+  // Autocomplete setups
+  setupAutocomplete('globalSearch', 'globalSearchItems', () => state.db.products, 'addToCart', 'addToCart');
+  setupAutocomplete('posSearch', 'posSearchItems', () => state.db.products, 'addToCart', 'addToCart');
+  setupAutocomplete('prodSearch', 'prodSearchItems', () => state.db.products, 'editProduct', 'editProduct');
+  setupAutocomplete('custSearch', 'custSearchItems', () => state.db.customers, 'editCustomer', 'editCustomer');
+  setupAutocomplete('suppSearch', 'suppSearchItems', () => state.db.suppliers, 'editSupplier', 'editSupplier');
+
+  // Keyboard shortcuts
+  document.onkeydown = e => {
+    if (e.key === 'F2') {
+      e.preventDefault();
+      if (state.view === 'pos') el('#posSearch').focus();
+      else el('#globalSearch').focus();
+    }
+    if (e.key === 'F4' && state.view === 'pos') {
+      e.preventDefault();
+      el('#discountBtn').click();
+    }
+    if (e.key === 'F10' && state.view === 'pos') {
+      e.preventDefault();
+      openPay();
+    }
+  };
+
+  // Initialize
+  el('#languageSelect').value = state.db.meta.language;
+  el('#shopName').value = state.db.meta.shopName;
+  el('#shopPhone').value = state.db.meta.phone;
+  el('#shopAddress').value = state.db.meta.address;
+  el('#vatRate').value = state.db.meta.vat;
+  el('#logoUrl').value = state.db.meta.logo;
+  el('.nav-btn[data-view="dashboard"]').click();
+  el('#printerStatus').textContent = window.navigator.userAgent.includes('Electron') ? 'پرنټر: متصل' : 'پرنټر: غیر متصل';
+  el('#printerStatus').style.color = window.navigator.userAgent.includes('Electron') ? '#22c55e' : '#ef4444';
+</script>
+</body>
+</html>
